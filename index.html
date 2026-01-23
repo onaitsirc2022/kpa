@@ -1,992 +1,577 @@
-<html lang="pt-BR"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjcwN2Q5NzI1ZGNkZmEzM2ViMTkxYzg0Njg0Y2JmMjhjYTY0NWFmMDYiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxNjMwMjQwMjg1ODgyNzI5MDA5MSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2ZjMTNiYjg5NjJlZTU5MTBfaW5kZXguaHRtbC00MTQifSwiZXhwIjoxNzU4NjI3NTA1LCJpYXQiOjE3NTg2MjM5MDUsImFsZyI6IlJTMjU2In0.gMXh-TatblJ1EBaFtqT0MJl0v0VMO_kYm5amWR5xbxmnUsCC5Ru3yZZaVQ9hzo8gnpGnqCmpiOkJ2Ko4XHJ5SNz0vQrmsiR6ebMt25vkEjVD7_Mc6aG6a9crXc21wJv3suc93fojWsgbUSX7-_iRffWwcIXgamBpvl7soB3TKcRvR2TbTH5c5K692aa5UzfxDPkGb4XBbSgasKXBbk-yv6KLyxhwWoPTtvl3LY0wdXJ9o9RRsKlzQCQqTdPggqIHMiuQSw7rHpq--YnADx6OPwCoMJCVQNMI23m3kmS3wAJSasFPsWT7nuVFEk05ipdln19PW1BlifemxXmEFnGTzg","c_fc13bb8962ee5910_index.html-414")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
-function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
-p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+import React, { useState, useEffect } from 'react';
+import { ShoppingCart, Plus, Minus, Trash2, MapPin, Phone, Clock, AlertTriangle, CheckCircle, Menu, X, ChevronRight, Info } from 'lucide-react';
 
- MIT License
+const PRODUCTS = [
+  // --- PIZZAS ---
+  {
+    id: 'p1',
+    category: 'pizza',
+    name: 'Mussarela',
+    description: 'Queijo derretido e orégano. Pronta em 1 min no microondas!',
+    price: 5.00,
+    bulkPrice: 4.00,
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'p2',
+    category: 'pizza',
+    name: 'Calabresa',
+    description: 'Calabresa fatiada com cebola. Pronta em 1 min no microondas!',
+    price: 5.00,
+    bulkPrice: 4.00,
+    image: 'https://images.unsplash.com/photo-1576458088443-04a19bb13da6?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'p3',
+    category: 'pizza',
+    name: 'Frango com Catupiry',
+    description: 'Frango desfiado temperado com requeijão cremoso.',
+    price: 5.00,
+    bulkPrice: 4.00,
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'p4',
+    category: 'pizza',
+    name: '3 Queijos',
+    description: 'Mussarela, parmesão e requeijão.',
+    price: 5.00,
+    bulkPrice: 4.00,
+    image: 'https://images.unsplash.com/photo-1571407970349-bc1671bbc21d?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'p5',
+    category: 'pizza',
+    name: 'Portuguesa',
+    description: 'A queridinha! Presunto, ovos, cebola, azeitona e bastante queijo.',
+    price: 5.00,
+    bulkPrice: 4.00,
+    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'p6',
+    category: 'pizza',
+    name: 'Queijo com Presunto',
+    description: 'Combinação clássica e deliciosa! Presunto fatiado coberto com mussarela.',
+    price: 5.00,
+    bulkPrice: 4.00,
+    image: 'https://images.unsplash.com/photo-1555072216-951b42037232?auto=format&fit=crop&q=80&w=300'
+  },
 
- Copyright (c) 2017-2023 W.Y.
+  // --- SALGADOS CONGELADOS ---
+  {
+    id: 's1',
+    category: 'salgado_congelado',
+    name: 'Cento Congelado (Misto)',
+    description: 'Pacote fechado com salgados variados para fritar.',
+    price: 38.00,
+    image: 'https://images.unsplash.com/photo-1563189037-19a953e5e8e8?auto=format&fit=crop&q=80&w=300'
+  },
 
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
+  // --- SALGADOS DE FESTA (FRITOS) - SEPARADOS POR SABOR ---
+  {
+    id: 'sf_coxinha',
+    category: 'salgado_frito',
+    name: 'Cento de Coxinha (Frito)',
+    description: 'A clássica! Massa de batata com recheio de frango temperado.',
+    price: 70.00,
+    image: 'https://images.unsplash.com/photo-1563189037-19a953e5e8e8?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'sf_queijo',
+    category: 'salgado_frito',
+    name: 'Cento Bolinha de Queijo (Frito)',
+    description: 'Crocante por fora e muito queijo derretido por dentro.',
+    price: 70.00,
+    image: 'https://images.unsplash.com/photo-1595295333158-4742f28fbd85?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'sf_kibe',
+    category: 'salgado_frito',
+    name: 'Cento de Kibe (Frito)',
+    description: 'Kibe de carne tradicional com hortelã e temperos.',
+    price: 70.00,
+    image: 'https://images.unsplash.com/photo-1599346489390-d44865181747?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'sf_risoles',
+    category: 'salgado_frito',
+    name: 'Cento Risoles Presunto/Queijo (Frito)',
+    description: 'Massa leve em formato de pastelzinho recheada.',
+    price: 70.00,
+    image: 'https://images.unsplash.com/photo-1628260412297-a3377e45006f?auto=format&fit=crop&q=80&w=300'
+  },
 
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
+  // --- MINI ASSADOS (INDIVIDUAIS) ---
+  // Joelho Queijo e Presunto
+  {
+    id: 'a_jq_20',
+    category: 'assados',
+    name: 'Mini Joelho Qj/Presunto (Bandeja 20un)',
+    description: 'Massa fofinha recheada com queijo e presunto.',
+    price: 23.00,
+    image: 'https://images.unsplash.com/photo-1619888843516-43d7890e0c83?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'a_jq_100',
+    category: 'assados',
+    name: 'Mini Joelho Qj/Presunto (Cento)',
+    description: 'Pacote econômico com 100 unidades.',
+    price: 90.00,
+    image: 'https://images.unsplash.com/photo-1619888843516-43d7890e0c83?auto=format&fit=crop&q=80&w=300'
+  },
 
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
+  // Joelho de Frango
+  {
+    id: 'a_jf_20',
+    category: 'assados',
+    name: 'Mini Joelho de Frango (Bandeja 20un)',
+    description: 'Delicioso recheio de frango temperado.',
+    price: 23.00,
+    image: 'https://images.unsplash.com/photo-1621538997232-263a4362d294?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'a_jf_100',
+    category: 'assados',
+    name: 'Mini Joelho de Frango (Cento)',
+    description: 'Pacote econômico com 100 unidades de frango.',
+    price: 90.00,
+    image: 'https://images.unsplash.com/photo-1621538997232-263a4362d294?auto=format&fit=crop&q=80&w=300'
+  },
 
-*/
-function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
-var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
-function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
-function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
-function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
-function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
-function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
-function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
-function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
-16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
-function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
-window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
-</script><script>(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
+  // Mini Esfirra de Carne
+  {
+    id: 'a_ec_20',
+    category: 'assados',
+    name: 'Mini Esfirra de Carne (Bandeja 20un)',
+    description: 'Esfirra assada com recheio de carne moída.',
+    price: 23.00,
+    image: 'https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'a_ec_100',
+    category: 'assados',
+    name: 'Mini Esfirra de Carne (Cento)',
+    description: 'Pacote econômico com 100 unidades de carne.',
+    price: 90.00,
+    image: 'https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&q=80&w=300'
+  },
+
+  // Mini Esfirra de Frango
+  {
+    id: 'a_ef_20',
+    category: 'assados',
+    name: 'Mini Esfirra de Frango (Bandeja 20un)',
+    description: 'Esfirra assada com recheio de frango.',
+    price: 23.00,
+    image: 'https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'a_ef_100',
+    category: 'assados',
+    name: 'Mini Esfirra de Frango (Cento)',
+    description: 'Pacote econômico com 100 unidades de frango.',
+    price: 90.00,
+    image: 'https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&q=80&w=300'
+  },
+
+  // Mini Hambúrguer
+  {
+    id: 'a_hb_20',
+    category: 'assados',
+    name: 'Mini Hambúrguer (Bandeja 20un)',
+    description: 'O favorito das crianças! Pão com hambúrguer assado.',
+    price: 23.00,
+    image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&q=80&w=300'
+  },
+  {
+    id: 'a_hb_100',
+    category: 'assados',
+    name: 'Mini Hambúrguer (Cento)',
+    description: 'Pacote econômico com 100 unidades.',
+    price: 90.00,
+    image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&q=80&w=300'
   }
-  window.firebaseAuthBridgeScriptLoaded = true;
+];
 
-  let nextTokenPromiseId = 0;
+export default function CrisLanchesApp() {
+  const [cart, setCart] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('todos');
+  const [customerInfo, setCustomerInfo] = useState({ name: '', address: '', region: 'Tamoios', payment: 'Dinheiro' });
+  const [notification, setNotification] = useState(null);
 
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
+  // Calcula total de pizzas para aplicar desconto
+  const totalPizzas = cart.filter(item => item.category === 'pizza').reduce((acc, item) => acc + item.quantity, 0);
+  const isWholesale = totalPizzas >= 20;
 
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
+  const getPrice = (product) => {
+    if (product.category === 'pizza' && isWholesale) {
+      return product.bulkPrice;
     }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
+    return product.price;
   };
-})();</script><script>
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
 
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
+  const addToCart = (product) => {
+    setCart(prev => {
+      const existing = prev.find(item => item.id === product.id);
+      if (existing) {
+        return prev.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
       }
-    }
-  });
+      return [...prev, { ...product, quantity: 1 }];
+    });
+    showNotification(`adicionado à cesta!`);
+  };
 
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+  const removeFromCart = (productId) => {
+    setCart(prev => prev.filter(item => item.id !== productId));
+  };
+
+  const updateQuantity = (productId, delta) => {
+    setCart(prev => prev.map(item => {
+      if (item.id === productId) {
+        return { ...item, quantity: Math.max(1, item.quantity + delta) };
+      }
+      return item;
+    }));
+  };
+
+  const showNotification = (msg) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 2000);
+  };
+
+  const cartTotal = cart.reduce((acc, item) => acc + (getPrice(item) * item.quantity), 0);
+
+  const handleCheckout = () => {
+    if (cart.length === 0) return;
+    if (!customerInfo.name || !customerInfo.address) {
+      alert("Por favor, preencha seu nome e endereço.");
       return;
     }
 
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let message = `*NOVO PEDIDO - CRIS LANCHES*\n`;
+    message += `--------------------------------\n`;
+    message += `👤 *Cliente:* ${customerInfo.name}\n`;
+    message += `📍 *Endereço:* ${customerInfo.address}\n`;
+    message += `🌎 *Região:* ${customerInfo.region}\n`;
+    message += `--------------------------------\n\n`;
+    
+    message += `*ITENS DO PEDIDO:*\n`;
+    cart.forEach(item => {
+      const price = getPrice(item);
+      message += `▪️ ${item.quantity}x ${item.name} (R$ ${price.toFixed(2)})\n`;
+    });
 
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script>((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
+    if (isWholesale) {
+      message += `\n🎉 *PREÇO DE ATACADO APLICADO NAS PIZZAS!* (R$ 4,00 un)\n`;
     }
 
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
+    message += `\n⚠️ *IMPORTANTE: Todas as encomendas são com 2 dias de antecedência!*\n(Ou consultar disponibilidade de estoque)`;
 
+    message += `\n--------------------------------\n`;
+    message += `💰 *TOTAL A PAGAR: R$ ${cartTotal.toFixed(2)}*\n`;
+    message += `💳 *Pagamento:* ${customerInfo.payment} (Na Entrega)\n`;
+    message += `\n🚀 *Solicito entrega, por favor!*`;
 
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/5522998711216?text=${encodedMessage}`, '_blank');
   };
 
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
+  const filteredProducts = activeCategory === 'todos' 
+    ? PRODUCTS 
+    : PRODUCTS.filter(p => {
+        if (activeCategory === 'pizza') return p.category === 'pizza';
+        if (activeCategory === 'salgado') return p.category.includes('salgado');
+        if (activeCategory === 'assados') return p.category === 'assados';
+        return true;
+      });
 
-}))({"textModelName":"gemini-2.5-flash-preview-05-20","imageModelName":"imagen-3.0-generate-002","imageEditModelName":"gemini-2.5-flash-image-preview","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17"]})</script><script>(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clube de Pesca Interativo</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- SunCalc for Moon Phases -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.8.0/suncalc.min.js" crossorigin="anonymous"></script>
-
-    <style>
-        /* Custom Styles for a better look and feel */
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .glassmorphism {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .main-content {
-            background-image: url('https://images.unsplash.com/photo-1472584069135-769b56348630?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1f2937; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #4f46e5;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #6366f1;
-        }
-        .page {
-            display: none;
-        }
-        .page.active {
-            display: block;
-        }
-    </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-y-0{top:0px;bottom:0px}.left-0{left:0px}.top-0{top:0px}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-2{margin-top:0.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-32{height:8rem}.min-h-screen{min-height:100vh}.w-32{width:8rem}.w-6{width:1.5rem}.w-64{width:16rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.-translate-x-full{--tw-translate-x:-100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.border-b-4{border-bottom-width:4px}.border-t-4{border-top-width:4px}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-gray-800\/80{background-color:rgb(31 41 55 / 0.8)}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-opacity-80{--tw-bg-opacity:0.8}.p-2{padding:0.5rem}.p-4{padding:1rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:bg-green-700:hover{--tw-bg-opacity:1;background-color:rgb(21 128 61 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:p-6{padding:1.5rem}}@media (min-width: 768px){.md\:relative{position:relative}.md\:col-span-2{grid-column:span 2 / span 2}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:gap-8{gap:2rem}}@media (min-width: 1024px){.lg\:p-10{padding:2.5rem}}</style></head>
-<body class="bg-gray-900 text-white">
-
-    <!-- Loading Spinner -->
-    <div id="loading-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-80 flex items-center justify-center z-50 hidden">
-        <div class="animate-spin rounded-full h-32 w-32 border-t-4 border-b-4 border-indigo-500"></div>
-    </div>
-
-    <!-- Main App Container -->
-    <div id="app" class="relative min-h-screen md:flex">
-        <!-- Sidebar -->
-        <nav id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-gray-800 p-4 flex flex-col justify-between transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out z-40">
-            <div>
-                <div class="text-2xl font-bold mb-8 flex items-center">
-                    <i class="fas fa-fish-fins mr-3 text-indigo-400"></i>
-                    <span>Menu</span>
-                </div>
-                <ul class="space-y-3">
-                    <li><a href="#dashboard" class="nav-link flex items-center p-2 rounded-lg hover:bg-indigo-500 transition-colors duration-200 bg-indigo-600"><i class="fas fa-tachometer-alt w-6 mr-3"></i>Dashboard</a></li>
-                    <li><a href="https://lens.google.com/" target="_blank" rel="noopener noreferrer" class="nav-link flex items-center p-2 rounded-lg hover:bg-indigo-500 transition-colors duration-200"><i class="fas fa-camera w-6 mr-3"></i>Identificar Peixe</a></li>
-                </ul>
-            </div>
-             <div>
-                <div id="digital-clock" class="text-center text-2xl font-mono text-indigo-300 mb-4">07:38:44</div>
-                <a href="#" id="download-btn" class="flex items-center justify-center p-2 rounded-lg bg-green-600 hover:bg-green-700 transition-colors duration-200 mb-4">
-                    <i class="fas fa-download w-6 mr-2"></i>
-                    <span>Baixar Código</span>
-                </a>
-                <div class="text-xs text-gray-400 text-center">
-                    Acesso público
-                </div>
-            </div>
-        </nav>
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans pb-20">
+      
+      {/* HEADER */}
+      <header className="bg-red-600 text-white sticky top-0 z-40 shadow-lg">
+        <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+          <div>
+            <h1 className="text-2xl font-black tracking-tighter">CRIS LANCHES</h1>
+            <p className="text-xs text-red-100">Distribuidora & Revenda</p>
+          </div>
+          <button 
+            onClick={() => setIsCartOpen(true)}
+            className="relative p-2 bg-white text-red-600 rounded-full hover:bg-red-50 transition-colors"
+          >
+            <ShoppingCart size={24} />
+            {cart.length > 0 && (
+              <span className="absolute -top-1 -right-1 bg-yellow-400 text-red-900 text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full animate-bounce">
+                {cart.reduce((a, b) => a + b.quantity, 0)}
+              </span>
+            )}
+          </button>
+        </div>
         
-        <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto main-content">
-             <!-- Mobile Header -->
-            <div class="md:hidden flex justify-between items-center p-4 bg-gray-800/80 backdrop-blur-sm sticky top-0 z-30">
-                <h1 class="text-xl font-bold">cristiano almeida</h1>
-                <button id="menu-btn" class="text-white focus:outline-none">
-                    <i class="fas fa-bars fa-lg"></i>
+        {/* BANNER DE SEGURANÇA */}
+        <div className="bg-yellow-400 text-red-900 text-xs font-bold py-1 text-center px-2 flex items-center justify-center gap-1">
+          <AlertTriangle size={14} /> PAGAMENTO SOMENTE NA ENTREGA! NÃO COBRAMOS ADIANTADO.
+        </div>
+      </header>
+
+      {/* HERO SECTION - ANIMATED */}
+      <div className="bg-red-700 text-white px-4 py-6 rounded-b-3xl mb-6 shadow-md relative overflow-hidden group">
+        <style>{`
+          @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+          }
+          @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+          }
+          .animate-float {
+            animation: float 6s ease-in-out infinite;
+          }
+          .animate-shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+          }
+        `}</style>
+        
+        <div className="relative z-10">
+          <h2 className="text-2xl font-bold mb-2 animate-pulse">Renda Extra Garantida! 🚀</h2>
+          <p className="text-red-100 text-sm mb-4">Pizzas a preço de atacado para revendedores em Tamoios, Unamar e Barra.</p>
+          
+          <div className="inline-block bg-white/20 backdrop-blur-sm rounded-lg p-2 border border-white/30 relative overflow-hidden">
+            <div className="absolute inset-0 animate-shimmer"></div>
+            <div className="relative z-10">
+                <p className="text-xs font-semibold">🔥 Promoção Atacado:</p>
+                <p className="text-sm">Compre +20 pizzas e pague <span className="text-yellow-300 font-bold text-lg">R$ 4,00</span> un.</p>
+            </div>
+          </div>
+        </div>
+        
+        {/* Background Pattern - Floating Animation */}
+        <div className="absolute top-0 right-0 opacity-10 transform translate-x-10 -translate-y-10 animate-float">
+          <ShoppingCart size={150} />
+        </div>
+      </div>
+
+      {/* CATEGORIES */}
+      <div className="container mx-auto px-4 mb-6">
+        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+          {['todos', 'pizza', 'salgado', 'assados'].map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-4 py-2 rounded-full whitespace-nowrap text-sm font-bold transition-all ${
+                activeCategory === cat 
+                  ? 'bg-red-600 text-white shadow-md' 
+                  : 'bg-white text-gray-600 border border-gray-200'
+              }`}
+            >
+              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* WARNING BANNER FOR ALL */}
+      <div className="container mx-auto px-4 mb-4">
+          <div className="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-800 p-3 rounded shadow-sm text-sm flex items-start gap-2 animate-fade-in-up">
+          <AlertTriangle size={18} className="flex-shrink-0 mt-0.5 text-yellow-600" />
+          <p><strong>Atenção:</strong> Todas as encomendas são com <strong>2 dias de antecedência</strong> ou consultar o estoque disponível.</p>
+        </div>
+      </div>
+
+      {/* PRODUCT LIST - UPDATED TO LIST VIEW */}
+      <div className="container mx-auto px-4 max-w-2xl flex flex-col gap-3">
+        {filteredProducts.map((product) => (
+          <div key={product.id} className={`bg-white rounded-lg shadow-sm border overflow-hidden flex ${product.category === 'assados' ? 'h-auto min-h-28' : 'h-28'} border-yellow-200`}>
+            <div className="w-28 relative flex-shrink-0 bg-gray-100">
+              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+              {product.category === 'pizza' && (
+                <span className="absolute bottom-1 left-1 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded backdrop-blur-sm flex items-center gap-1">
+                  <Clock size={10} /> 1m
+                </span>
+              )}
+            </div>
+            <div className="p-3 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="font-bold text-gray-800 text-sm leading-tight">{product.name}</h3>
+                <p className="text-gray-500 text-xs mt-1 leading-snug">{product.description}</p>
+                
+                {/* GLOBAL WARNING BADGE */}
+                <div className="mt-2 bg-yellow-50 text-yellow-800 text-[10px] p-1.5 rounded border border-yellow-200 flex items-start gap-1 font-semibold">
+                  <AlertTriangle size={10} className="mt-0.5 flex-shrink-0" />
+                  <span>Encomenda com 2 dias de antecedência.</span>
+                </div>
+                
+              </div>
+              <div className="flex items-end justify-between mt-2">
+                <div>
+                  <span className="text-base font-bold text-red-600">R$ {product.price.toFixed(2)}</span>
+                  {product.category === 'pizza' && (
+                    <span className="text-[10px] text-green-600 font-bold block -mt-1">Atacado: R$ 4,00 (+20un)</span>
+                  )}
+                </div>
+                <button 
+                  onClick={() => addToCart(product)}
+                  className="bg-green-100 text-green-700 hover:bg-green-200 p-2 rounded-lg shadow-sm transition-transform active:scale-95"
+                >
+                  <Plus size={20} />
                 </button>
+              </div>
             </div>
-            <div class="p-4 sm:p-6 lg:p-10">
-                <div class="max-w-7xl mx-auto">
-                    <!-- Dashboard Page -->
-                    <div id="dashboard-page" class="page active">
-                        <h1 class="hidden md:block text-4xl font-bold mb-8">cristiano almeida</h1>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                            <!-- Weather Card -->
-                            <div class="glassmorphism p-4 sm:p-6 rounded-2xl shadow-lg">
-                                <h2 class="text-xl font-semibold mb-4 flex items-center"><i class="fas fa-cloud-sun-rain mr-3 text-yellow-300"></i>Condições Atuais</h2>
-                                <div id="weather-info" class="text-lg space-y-2">
-                    <p><strong>Local:</strong> Rio das Ostras</p>
-                    <p><strong>Temperatura:</strong> 20.1°C</p>
-                    <p><strong>Clima:</strong> chuva leve</p>
-                    <p><strong>Pressão:</strong> 1020 hPa</p>
-                    <p><strong>Vento:</strong> 14.1 km/h</p>
-                    <p><strong>Umidade:</strong> 92%</p>
-                    <p><strong>Visibilidade:</strong> 10.0 km</p>
+          </div>
+        ))}
+      </div>
+
+      {/* NOTIFICATION TOAST */}
+      {notification && (
+        <div className="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-2 z-50 animate-fade-in-up">
+          <CheckCircle size={18} className="text-green-400" />
+          <span className="font-medium">{notification}</span>
+        </div>
+      )}
+
+      {/* CART MODAL */}
+      {isCartOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex justify-end transition-opacity">
+          <div className="bg-white w-full max-w-md h-full shadow-2xl flex flex-col animate-slide-in-right">
+            
+            {/* Cart Header */}
+            <div className="bg-red-600 text-white p-4 flex justify-between items-center shadow-md">
+              <h2 className="text-xl font-bold flex items-center gap-2">
+                <ShoppingCart /> Seu Pedido
+              </h2>
+              <button onClick={() => setIsCartOpen(false)} className="p-1 hover:bg-red-700 rounded">
+                <X size={24} />
+              </button>
+            </div>
+
+            {/* Cart Items */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {cart.length === 0 ? (
+                <div className="text-center py-10 text-gray-400">
+                  <ShoppingCart size={48} className="mx-auto mb-4 opacity-50" />
+                  <p>Sua cesta está vazia.</p>
+                  <button 
+                    onClick={() => setIsCartOpen(false)}
+                    className="mt-4 text-red-600 font-bold underline"
+                  >
+                    Ver cardápio
+                  </button>
                 </div>
-                            </div>
-                            <!-- Moon Card -->
-                            <div class="glassmorphism p-4 sm:p-6 rounded-2xl shadow-lg">
-                                <h2 class="text-xl font-semibold mb-4 flex items-center"><i class="fas fa-moon mr-3 text-gray-300"></i>Fase da Lua</h2>
-                                <div id="moon-info" class="text-lg"><p><strong>Fase:</strong> Lua Crescente</p><p><strong>Iluminação:</strong> 2.9%</p></div>
-                            </div>
-                            <!-- Fish Activity Card -->
-                            <div class="glassmorphism p-4 sm:p-6 rounded-2xl shadow-lg">
-                                <h2 class="text-xl font-semibold mb-4 flex items-center"><i class="fas fa-water mr-3 text-blue-300"></i>Atividade dos Peixes</h2>
-                                <div id="fish-activity" class="text-lg"><p class="text-3xl font-bold text-emerald-400">Alta</p><p class="text-sm mt-2">Baseado na pressão e fase da lua.</p></div>
-                            </div>
-                             <!-- Tide Card -->
-                            <div class="glassmorphism p-4 sm:p-6 rounded-2xl shadow-lg">
-                                <h2 class="text-xl font-semibold mb-4 flex items-center"><i class="fas fa-water mr-3 text-cyan-300"></i>Tábua de Marés</h2>
-                                <div id="tide-info" class="text-lg space-y-2">
-                <p><strong>Status:</strong> Subindo (Enchente)</p>
-                <p><strong>Próxima Maré Alta:</strong> 09:30</p>
-                <p><strong>Próxima Maré Baixa:</strong> 15:45</p>
-            </div>
-                            </div>
-                            <!-- Rain Alert Card -->
-                            <div class="glassmorphism p-4 sm:p-6 rounded-2xl shadow-lg md:col-span-2">
-                                <h2 class="text-xl font-semibold mb-4 flex items-center"><i id="rain-icon" class="fas fa-cloud-showers-heavy mr-3 text-orange-400"></i>Alerta de Chuva</h2>
-                                <div id="rain-alert" class="text-lg"><p class="font-bold text-orange-400">Atenção: Chuva prevista por volta das 09:00.</p></div>
-                            </div>
-                             <!-- Good Fishing Alert Card -->
-                            <div id="good-fishing-alert-card" class="glassmorphism p-4 sm:p-6 rounded-2xl shadow-lg md:col-span-2">
-                                <h2 class="text-xl font-semibold mb-4 flex items-center"><i class="fas fa-thumbs-up mr-3 text-green-400"></i>Alerta de Boa Pesca</h2>
-                                <div id="good-fishing-alert" class="text-lg"><p class="font-bold text-green-400">Excelente momento! A pressão atmosférica está alta (1020 hPa), o que favorece a atividade dos peixes.</p></div>
-                            </div>
-                        </div>
+              ) : (
+                cart.map(item => (
+                  <div key={item.id} className="flex gap-3 border-b border-gray-100 pb-3">
+                    <div className="w-16 h-16 bg-gray-100 rounded-md overflow-hidden flex-shrink-0">
+                      <img src={item.image} alt="" className="w-full h-full object-cover" />
                     </div>
-
-                </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-gray-800 text-sm">{item.name}</h4>
+                      <div className="flex justify-between items-center mt-1">
+                        <div className="text-sm font-semibold text-gray-600">
+                          {isWholesale && item.category === 'pizza' ? (
+                            <span className="text-green-600">R$ {item.bulkPrice.toFixed(2)} (Atacado)</span>
+                          ) : (
+                            <span>R$ {item.price.toFixed(2)}</span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-2 py-1">
+                          <button onClick={() => updateQuantity(item.id, -1)} className="text-gray-600"><Minus size={14} /></button>
+                          <span className="text-sm font-bold w-4 text-center">{item.quantity}</span>
+                          <button onClick={() => updateQuantity(item.id, 1)} className="text-green-600"><Plus size={14} /></button>
+                        </div>
+                      </div>
+                      <p className="text-[10px] text-yellow-700 mt-1 flex items-center gap-1">
+                        <AlertTriangle size={10} /> 2 dias de antecedência (ou consultar estoque)
+                      </p>
+                    </div>
+                    <button onClick={() => removeFromCart(item.id)} className="text-gray-400 hover:text-red-500 self-start">
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                ))
+              )}
             </div>
-        </main>
+
+            {/* Wholesale Alert */}
+            {totalPizzas > 0 && totalPizzas < 20 && (
+              <div className="bg-blue-50 p-3 mx-4 rounded-lg flex items-start gap-2 text-sm text-blue-800 border border-blue-200">
+                <Info size={18} className="flex-shrink-0 mt-0.5" />
+                <p>Faltam <b>{20 - totalPizzas} pizzas</b> para ativar o preço de atacado (R$ 4,00 un)!</p>
+              </div>
+            )}
+            
+            {isWholesale && totalPizzas > 0 && (
+              <div className="bg-green-100 p-3 mx-4 rounded-lg flex items-center gap-2 text-sm text-green-800 border border-green-200">
+                <CheckCircle size={18} />
+                <p className="font-bold">Preço de Atacado Ativado! Economia garantida.</p>
+              </div>
+            )}
+
+            {/* Checkout Form */}
+            {cart.length > 0 && (
+              <div className="p-4 bg-gray-50 border-t border-gray-200">
+                <h3 className="font-bold text-gray-700 mb-3 text-sm uppercase">Dados para Entrega</h3>
+                <div className="space-y-3 mb-4">
+                  <input 
+                    type="text" 
+                    placeholder="Seu Nome" 
+                    className="w-full p-2 border rounded-md text-sm"
+                    value={customerInfo.name}
+                    onChange={(e) => setCustomerInfo({...customerInfo, name: e.target.value})}
+                  />
+                  <input 
+                    type="text" 
+                    placeholder="Endereço Completo (Rua, Nº, Bairro)" 
+                    className="w-full p-2 border rounded-md text-sm"
+                    value={customerInfo.address}
+                    onChange={(e) => setCustomerInfo({...customerInfo, address: e.target.value})}
+                  />
+                  <div className="flex gap-2">
+                    <select 
+                      className="p-2 border rounded-md text-sm bg-white flex-1"
+                      value={customerInfo.region}
+                      onChange={(e) => setCustomerInfo({...customerInfo, region: e.target.value})}
+                    >
+                      <option value="Tamoios">Tamoios</option>
+                      <option value="Unamar">Unamar</option>
+                      <option value="Barra de São João">Barra de São João</option>
+                      <option value="Outro">Outro (Consultar)</option>
+                    </select>
+                    <select 
+                      className="p-2 border rounded-md text-sm bg-white flex-1"
+                      value={customerInfo.payment}
+                      onChange={(e) => setCustomerInfo({...customerInfo, payment: e.target.value})}
+                    >
+                      <option value="Dinheiro">Dinheiro</option>
+                      <option value="Pix">Pix na Entrega</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex justify-between items-end mb-4">
+                  <span className="text-gray-500 text-sm">Total a Pagar:</span>
+                  <span className="text-2xl font-black text-gray-900">R$ {cartTotal.toFixed(2)}</span>
+                </div>
+
+                <button 
+                  onClick={handleCheckout}
+                  className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 shadow-lg transition-colors"
+                >
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" className="w-5 h-5 filter invert brightness-0" alt="" />
+                  ENVIAR PEDIDO NO ZAP
+                </button>
+                <p className="text-xs text-center text-gray-500 mt-2">Pagamento somente na entrega.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
     </div>
-
-    <!-- App Script -->
-    <script>
-        // --- DOM ELEMENTS ---
-        const loadingOverlay = document.getElementById('loading-overlay');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const pages = document.querySelectorAll('.page');
-        const menuBtn = document.getElementById('menu-btn');
-        const sidebar = document.getElementById('sidebar');
-        
-        // --- GLOBAL STATE ---
-        let pressureData = { value: null, tendency: 'estável' };
-        let moonPhaseData = { name: null, illumination: null };
-        
-        // --- APP START ---
-        initializeApp();
-
-        function initializeApp() {
-            showPage('dashboard');
-            getLocation();
-            updateMoonPhase();
-            updateTideInfo();
-            setupNavigation();
-            setupMobileMenu();
-            setupDownloadButton();
-            setupClock(); // Inicia o relógio
-            loadingOverlay.classList.add('hidden');
-        }
-        
-        function getLocation() {
-            const defaultLat = -22.58; // Tamoios, Cabo Frio
-            const defaultLon = -42.00;
-            const weatherInfoDiv = document.getElementById('weather-info');
-
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        const lat = position.coords.latitude;
-                        const lon = position.coords.longitude;
-                        fetchWeather(lat, lon);
-                    },
-                    (error) => {
-                        console.warn(`Geolocation error (${error.code}): ${error.message}`);
-                        weatherInfoDiv.innerHTML = `<p class="text-yellow-400">Não foi possível obter a localização. Mostrando dados para Tamoios.</p>`;
-                        fetchWeather(defaultLat, defaultLon);
-                    }
-                );
-            } else {
-                console.warn("Geolocation not supported by this browser.");
-                weatherInfoDiv.innerHTML = `<p class="text-yellow-400">Geolocalização não suportada. Mostrando dados para Tamoios.</p>`;
-                fetchWeather(defaultLat, defaultLon);
-            }
-        }
-
-        // --- PAGE NAVIGATION ---
-        function setupNavigation() {
-             navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    // Prevent default for internal links only
-                    const href = link.getAttribute('href');
-                    if (href.startsWith('#')) {
-                        e.preventDefault();
-                        const pageId = href.substring(1);
-                        showPage(pageId);
-                    }
-                });
-            });
-        }
-        
-        function setupMobileMenu() {
-            menuBtn.addEventListener('click', () => {
-                sidebar.classList.toggle('-translate-x-full');
-            });
-            // Close sidebar when a nav link is clicked on mobile
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                     if (window.innerWidth < 768) {
-                        sidebar.classList.add('-translate-x-full');
-                    }
-                });
-            });
-        }
-
-        function showPage(pageId) {
-            pages.forEach(page => page.id === `${pageId}-page` ? page.classList.add('active') : page.classList.remove('active'));
-            document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
-                link.getAttribute('href') === `#${pageId}` ? link.classList.add('bg-indigo-600') : link.classList.remove('bg-indigo-600')
-            });
-        }
-
-        // --- DASHBOARD LOGIC ---
-        async function fetchWeather(lat, lon) {
-            // SUBSTITUA 'SUA_CHAVE_API_AQUI' PELA SUA CHAVE DA OPENWEATHERMAP
-            const apiKey = 'e12502f2b00f392d8ad99bb19bf2fff6';
- 
-            const weatherInfoDiv = document.getElementById('weather-info');
-
-            if (apiKey === 'SUA_CHAVE_API_AQUI') {
-                console.warn("Usando dados de tempo simulados. Insira uma chave de API da OpenWeatherMap para dados em tempo real.");
-                const temp = (20 + Math.random() * 8).toFixed(1); 
-                const pressure = 1010 + Math.floor(Math.random() * 10); // Adjusted for testing
-                const weatherConditions = ['céu limpo', 'algumas nuvens', 'nublado', 'chuva leve'];
-                const description = weatherConditions[Math.floor(Math.random() * weatherConditions.length)];
-                pressureData.value = pressure;
-                const tendencies = ['subindo', 'caindo', 'estável'];
-                pressureData.tendency = tendencies[Math.floor(Math.random() * tendencies.length)];
-                const windSpeed = (Math.random() * 20).toFixed(1);
-                const humidity = Math.floor(60 + Math.random() * 30);
-                const visibility = (5 + Math.random() * 5).toFixed(1);
-
-                weatherInfoDiv.innerHTML = `
-                    <p><strong>Local:</strong> Perto de você (Simulado)</p>
-                    <p><strong>Temperatura:</strong> ${temp}°C</p>
-                    <p><strong>Clima:</strong> ${description}</p>
-                    <p><strong>Pressão:</strong> ${pressureData.value} hPa (${pressureData.tendency})</p>
-                    <p><strong>Vento:</strong> ${windSpeed} km/h</p>
-                    <p><strong>Umidade:</strong> ${humidity}%</p>
-                    <p><strong>Visibilidade:</strong> ${visibility} km</p>
-                    <p class="text-xs text-yellow-300 mt-2">Insira uma API key para tempo real.</p>`;
-                
-                document.getElementById('rain-alert').textContent = Math.random() < 0.3 ? 'Alerta: Possibilidade de chuva nas próximas horas.' : 'Nenhuma chuva prevista para as próximas 24 horas.';
-                
-                updateFishActivity();
-                updateGoodFishingAlert(pressureData.value);
-                return;
-            }
-
-            const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=pt_br`;
-            try {
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(response.statusText);
-                
-                const data = await response.json();
-                const current = data.list[0];
-
-                const temp = current.main.temp.toFixed(1);
-                const description = current.weather[0].description;
-                const windSpeed = (current.wind.speed * 3.6).toFixed(1);
-                const humidity = current.main.humidity;
-                const visibility = (current.visibility / 1000).toFixed(1);
-                
-                pressureData.value = current.main.pressure;
-                pressureData.tendency = 'estável';
-                
-                weatherInfoDiv.innerHTML = `
-                    <p><strong>Local:</strong> ${data.city.name}</p>
-                    <p><strong>Temperatura:</strong> ${temp}°C</p>
-                    <p><strong>Clima:</strong> ${description}</p>
-                    <p><strong>Pressão:</strong> ${pressureData.value} hPa</p>
-                    <p><strong>Vento:</strong> ${windSpeed} km/h</p>
-                    <p><strong>Umidade:</strong> ${humidity}%</p>
-                    <p><strong>Visibilidade:</strong> ${visibility} km</p>
-                `;
-                
-                updateRainAlert(data.list);
-
-            } catch (error) {
-                console.error("Erro ao buscar dados do tempo:", error);
-                weatherInfoDiv.innerHTML = `<p><strong>Local:</strong> Desconhecido</p><p class="text-red-400">Falha ao carregar dados. Verifique a chave da API.</p>`;
-                document.getElementById('rain-alert').textContent = 'Não foi possível verificar a previsão de chuva.';
-            } finally {
-                updateFishActivity();
-                updateGoodFishingAlert(pressureData.value);
-            }
-        }
-
-        function updateGoodFishingAlert(pressure) {
-            const alertCard = document.getElementById('good-fishing-alert-card');
-            const alertDiv = document.getElementById('good-fishing-alert');
-
-            if (pressure && pressure > 1013) {
-                alertDiv.innerHTML = `<p class="font-bold text-green-400">Excelente momento! A pressão atmosférica está alta (${pressure} hPa), o que favorece a atividade dos peixes.</p>`;
-                alertCard.classList.remove('hidden');
-            } else {
-                alertCard.classList.add('hidden');
-            }
-        }
-        
-        function updateRainAlert(forecastList) {
-            const rainAlertDiv = document.getElementById('rain-alert');
-            const rainIcon = document.getElementById('rain-icon');
-            let rainTime = null;
-
-            for (const forecast of forecastList.slice(0, 8)) {
-                if (forecast.weather[0].id >= 200 && forecast.weather[0].id <= 599) {
-                    rainTime = new Date(forecast.dt * 1000);
-                    break;
-                }
-            }
-
-            if (rainTime) {
-                const formattedTime = rainTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-                rainAlertDiv.innerHTML = `<p class="font-bold text-orange-400">Atenção: Chuva prevista por volta das ${formattedTime}.</p>`;
-                rainIcon.classList.remove('text-blue-400', 'text-green-400');
-                rainIcon.classList.add('text-orange-400');
-            } else {
-                rainAlertDiv.innerHTML = `<p class="text-green-400">Nenhuma chuva prevista para as próximas 24 horas.</p>`;
-                rainIcon.classList.remove('text-blue-400', 'text-orange-400');
-                rainIcon.classList.add('text-green-400');
-            }
-        }
-
-        function updateMoonPhase() {
-            const now = new Date();
-            const moon = SunCalc.getMoonIllumination(now);
-            moonPhaseData.illumination = moon.fraction;
-            let phaseName = '';
-            if (moon.phase < 0.05) phaseName = "Lua Nova";
-            else if (moon.phase < 0.45) phaseName = "Lua Crescente";
-            else if (moon.phase < 0.55) phaseName = "Lua Cheia";
-            else if (moon.phase < 0.95) phaseName = "Lua Minguante";
-            else phaseName = "Lua Nova";
-            moonPhaseData.name = phaseName;
-            document.getElementById('moon-info').innerHTML = `<p><strong>Fase:</strong> ${phaseName}</p><p><strong>Iluminação:</strong> ${(moon.fraction * 100).toFixed(1)}%</p>`;
-            updateFishActivity();
-        }
-        
-        function updateTideInfo() {
-            const tideInfoDiv = document.getElementById('tide-info');
-            const now = new Date();
-            const tides = [
-                { type: 'Baixa', time: new Date(now).setHours(3, 15, 0, 0) },
-                { type: 'Alta', time: new Date(now).setHours(9, 30, 0, 0) },
-                { type: 'Baixa', time: new Date(now).setHours(15, 45, 0, 0) },
-                { type: 'Alta', time: new Date(now).setHours(22, 0, 0, 0) },
-                { type: 'Baixa', time: new Date(now.getTime() + 24*60*60*1000).setHours(4, 0, 0, 0) } 
-            ];
-            const nowMillis = now.getTime();
-            const nextTides = tides.filter(tide => tide.time > nowMillis);
-            const nextHigh = nextTides.find(t => t.type === 'Alta');
-            const nextLow = nextTides.find(t => t.type === 'Baixa');
-            const prevTides = tides.filter(tide => tide.time < nowMillis).reverse();
-            const lastTide = prevTides.length > 0 ? prevTides[0] : {type: 'Alta'};
-            const currentStatus = lastTide.type === 'Alta' ? 'Descendo (Vazante)' : 'Subindo (Enchente)';
-            const formatTime = (date) => date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-            const highTimeStr = nextHigh ? formatTime(new Date(nextHigh.time)) : 'N/D';
-            const lowTimeStr = nextLow ? formatTime(new Date(nextLow.time)) : 'N/D';
-
-            tideInfoDiv.innerHTML = `
-                <p><strong>Status:</strong> ${currentStatus}</p>
-                <p><strong>Próxima Maré Alta:</strong> ${highTimeStr}</p>
-                <p><strong>Próxima Maré Baixa:</strong> ${lowTimeStr}</p>
-            `;
-        }
-
-        function updateFishActivity() {
-            if (!pressureData.value || !moonPhaseData.name) {
-                document.getElementById('fish-activity').textContent = 'Aguardando dados...';
-                return;
-            }
-            let score = 50;
-            if (pressureData.value > 1013) score += 25; // Good pressure bonus
-            if (pressureData.tendency === 'subindo') score += 15;
-            if (pressureData.tendency === 'caindo') score -= 15;
-            if (moonPhaseData.name === "Lua Nova" || moonPhaseData.name === "Lua Cheia") score += 25;
-            score = Math.max(0, Math.min(100, score));
-            let activityLevel = 'Baixa';
-            let color = 'text-red-400';
-            if (score > 75) { activityLevel = 'Excelente'; color = 'text-green-400'; } 
-            else if (score > 60) { activityLevel = 'Alta'; color = 'text-emerald-400'; } 
-            else if (score > 40) { activityLevel = 'Moderada'; color = 'text-yellow-400'; }
-            document.getElementById('fish-activity').innerHTML = `<p class="text-3xl font-bold ${color}">${activityLevel}</p><p class="text-sm mt-2">Baseado na pressão e fase da lua.</p>`;
-        }
-        
-        function setupDownloadButton() {
-            const downloadBtn = document.getElementById('download-btn');
-            downloadBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const sourceCode = document.documentElement.outerHTML;
-                const blob = new Blob([sourceCode], { type: 'text/html' });
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(blob);
-                link.download = 'clube-de-pesca-interativo.html';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(link.href);
-            });
-        }
-        
-        function setupClock() {
-            const clockElement = document.getElementById('digital-clock');
-            function updateClock() {
-                const now = new Date();
-                const hours = String(now.getHours()).padStart(2, '0');
-                const minutes = String(now.getMinutes()).padStart(2, '0');
-                const seconds = String(now.getSeconds()).padStart(2, '0');
-                clockElement.textContent = `${hours}:${minutes}:${seconds}`;
-            }
-            updateClock();
-            setInterval(updateClock, 1000);
-        }
-    </script>
-
-
-
-
-</body></html>
+  );
+}
