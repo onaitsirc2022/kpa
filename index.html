@@ -385,10 +385,10 @@
                                             {/* BOTÃO DE LOCALIZAÇÃO */}
                                             <button 
                                                 onClick={handleGetLocation} 
-                                                className={`w-full py-2 px-3 rounded-md text-sm flex items-center justify-center gap-2 border transition-colors ${customerInfo.locationLink ? 'bg-green-50 border-green-300 text-green-700' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}
+                                                className={`w-full py-3 px-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all transform active:scale-95 ${customerInfo.locationLink ? 'bg-green-100 border-green-300 text-green-800 border' : 'bg-blue-600 text-white hover:bg-blue-700'}`}
                                             >
-                                                {customerInfo.locationLink ? <CheckCircle size={16} /> : <MapPin size={16} />}
-                                                {customerInfo.locationLink ? "Localização Anexada!" : "Enviar minha localização atual"}
+                                                {customerInfo.locationLink ? <CheckCircle size={18} /> : <MapPin size={18} />}
+                                                {customerInfo.locationLink ? "Localização Anexada!" : "📍 Enviar Localização (Agiliza a Entrega!)"}
                                             </button>
 
                                             <div className="flex gap-2">
